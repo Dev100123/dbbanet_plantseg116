@@ -1,0 +1,9 @@
+torch==2.3 --index-url https://download.pytorch.org/whl/cu121
+mmcv==2.0.0rc4 -f https://download.openmmlab.com/mmcv/dist/cu121/torch2.3/index.html
+mmsegmentation==1.2.2
+mmengine==0.10.4
+numpy==1.24.3
+opencv-python==4.9.0.80
+matplotlib
+ftfy==6.2.0
+regex==2024.4.16
