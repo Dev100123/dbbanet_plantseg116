@@ -37,7 +37,7 @@ from .uper_head import UPerHead
 from .vpd_depth_head import VPDDepthHead
 from .afno_segformer_head import AFNOSegFormerHead
 from .bba_net import DBBADecodeHead
-from .dbbanew import RASEMDecodeHead
+from .rasem_decoder import RASEMDecodeHead
 
 __all__ = [
     'FCNHead', 'PSPHead', 'ASPPHead', 'PSAHead', 'NLHead', 'GCHead', 'CCHead',

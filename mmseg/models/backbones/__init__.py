@@ -26,7 +26,8 @@ from .vit import VisionTransformer
 from .vpd import VPD
 from .afno_mvt import AFNOMixVisionTransformer
 from .segf import segformerTransformer
-from .rasem import RASEM
+from .rasem import RASEMEncoder
+from .rasem_conv import ConvNeXtAFNO
 
 __all__ = [
     'ResNet', 'ResNetV1c', 'ResNetV1d', 'ResNeXt', 'HRNet', 'FastSCNN',
@@ -34,5 +35,5 @@ __all__ = [
     'VisionTransformer', 'SwinTransformer', 'MixVisionTransformer',
     'BiSeNetV1', 'BiSeNetV2', 'ICNet', 'TIMMBackbone', 'ERFNet', 'PCPVT',
     'SVT', 'STDCNet', 'STDCContextPathNet', 'BEiT', 'MAE', 'PIDNet', 'MSCAN',
-    'DDRNet', 'VPD', 'AFNOMixVisionTransformer', 'segformerTransformer', 'RASEM'
+    'DDRNet', 'VPD', 'AFNOMixVisionTransformer', 'segformerTransformer', 'RASEMEncoder', 'ConvNeXtAFNO'
 ]

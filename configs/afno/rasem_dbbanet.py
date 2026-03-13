@@ -1,5 +1,5 @@
 _base_ = [
-    '/lustre/home/rchandraghosh/plantseg-latext/configs/_base_/default_runtime.py', '/lustre/home/rchandraghosh/plantseg-latext/configs/_base_/schedules/schedule_40k.py',
+    '/lustre/home/rchandraghosh/plantseg-latext/configs/_base_/default_runtime.py', '/lustre/home/rchandraghosh/plantseg-latext/configs/_base_/schedules/schedule_160k.py',
     '/lustre/home/rchandraghosh/plantseg-latext/configs/_base_/datasets/plantseg115.py'
 ]
 
@@ -17,7 +17,8 @@ data_preprocessor = dict(
     bgr_to_rgb=True,
     pad_val=0,
     seg_pad_val=255,
-    size=(512, 512),
+    size=crop_size,
+    test_cfg=dict(size_divisor=32)
 )
 
 model = dict(
@@ -25,22 +26,21 @@ model = dict(
     data_preprocessor=data_preprocessor,
     pretrained=None,  
     backbone = dict(
-        type='RASEM',
+        type='RASEMEncoder',
         in_channels=3,
-        embed_dims=[64, 128, 320, 512],
-        mlp_ratios=[8, 8, 4, 4],
+        embed_dims=[64,128,320,512],
+        mlp_ratios=[8, 8, 6, 4],
         depths=[3, 5, 27, 3],
         drop_rate=0.0,
-        drop_path_rate=0.1,  
-        afno_num_blocks=8,
-        afno_hard_thresholding_fraction=1.0,
-        afno_sparsity_threshold=0.0,
+        drop_path_rate=0.1,
+        afno_num_blocks=4,
+        afno_hard_thresholding_fraction=0.4,
+        afno_sparsity_threshold=0.005
     ),
     decode_head=dict(
         type='RASEMDecodeHead',
-        in_channels=[128, 320, 512],
-        in_index=[1, 2, 3],
-        channels=384,
+        in_channels=[64,128,320,512],
+        in_index=[0,1,2,3],
         num_classes=116,
         align_corners=False,
         loss_decode=dict(
@@ -81,7 +81,7 @@ param_scheduler = [
     dict(
         type='PolyLR',
         power=1.0,
-        begin=1500,
+        begin=0,
         end=320000,
         eta_min=0.0,
         by_epoch=False,
